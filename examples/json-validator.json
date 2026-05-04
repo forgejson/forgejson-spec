@@ -1,0 +1,102 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "json-validator-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["json-validator", "validation", "schema"],
+    "toolUrl": "https://forgejson.com/tools/json-validator"
+  },
+  "inputs": [
+    {
+      "id": "order-payload",
+      "name": "Order payload",
+      "value": {
+        "order_id": "ORD_1001",
+        "customer_email": "ava@example.com",
+        "total_amount": 42.5,
+        "currency": "USD",
+        "items": [
+          {
+            "sku": "TEE-BLK-M",
+            "qty": 2
+          }
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Order JSON"
+    },
+    {
+      "id": "validate",
+      "type": "step",
+      "name": "Validate JSON Shape",
+      "utility": "validation.schema",
+      "args": {
+        "schema": {
+          "type": "object",
+          "required": ["order_id", "customer_email", "total_amount", "currency", "items"],
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "customer_email": {
+              "type": "string"
+            },
+            "total_amount": {
+              "type": "number"
+            },
+            "currency": {
+              "type": "string",
+              "enum": ["USD", "EUR", "GBP"]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["sku", "qty"],
+                "properties": {
+                  "sku": {
+                    "type": "string"
+                  },
+                  "qty": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "metadata": {
+        "expectedOutputPreview": {
+          "valid": true,
+          "errors": []
+        },
+        "tryOnline": "https://forgejson.com/tools/json-validator"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Validation Result"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "validate"
+    },
+    {
+      "from": "validate",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

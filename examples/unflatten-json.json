@@ -1,0 +1,77 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "unflatten-json-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["unflatten-json", "nested-json", "paths"],
+    "toolUrl": "https://forgejson.com/tools/unflatten-json"
+  },
+  "inputs": [
+    {
+      "id": "flat-json",
+      "name": "Flat path keys",
+      "value": {
+        "user.id": "user_1001",
+        "user.profile.email": "ava@example.com",
+        "user.profile.plan": "pro",
+        "user.address.city": "New York",
+        "user.address.country": "US"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Flat JSON"
+    },
+    {
+      "id": "nest",
+      "type": "step",
+      "name": "Rebuild Nested JSON",
+      "utility": "structure.flatten-nest",
+      "args": {
+        "mode": "nest",
+        "keyFormat": "delimiter",
+        "delimiter": ".",
+        "maxDepth": 0,
+        "targetPaths": []
+      },
+      "metadata": {
+        "expectedOutputPreview": {
+          "user": {
+            "id": "user_1001",
+            "profile": {
+              "email": "ava@example.com",
+              "plan": "pro"
+            },
+            "address": {
+              "city": "New York",
+              "country": "US"
+            }
+          }
+        },
+        "tryOnline": "https://forgejson.com/tools/unflatten-json"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Nested JSON"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "nest"
+    },
+    {
+      "from": "nest",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

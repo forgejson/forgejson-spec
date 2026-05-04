@@ -1,0 +1,79 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "json-to-csv-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["json-to-csv", "csv", "spreadsheet"],
+    "toolUrl": "https://forgejson.com/tools/json-to-csv"
+  },
+  "inputs": [
+    {
+      "id": "orders",
+      "name": "Orders JSON array",
+      "value": [
+        {
+          "orderId": "1001",
+          "customer": {
+            "email": "ava@example.com",
+            "company": "Northwind"
+          },
+          "total": 49.99,
+          "tags": ["paid", "priority"]
+        },
+        {
+          "orderId": "1002",
+          "customer": {
+            "email": "sam@example.com",
+            "company": "Contoso"
+          },
+          "total": 12.5,
+          "tags": ["refunded"]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Orders JSON"
+    },
+    {
+      "id": "convert",
+      "type": "step",
+      "name": "Convert JSON to CSV",
+      "utility": "convert.json-to-csv",
+      "args": {
+        "delimiter": ",",
+        "includeHeaders": true,
+        "flattenNested": true,
+        "arrayDelimiter": "|",
+        "columns": [],
+        "mappings": []
+      },
+      "metadata": {
+        "expectedHeader": "orderId,customer.email,customer.company,total,tags",
+        "tryOnline": "https://forgejson.com/tools/json-to-csv"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "CSV"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "convert"
+    },
+    {
+      "from": "convert",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

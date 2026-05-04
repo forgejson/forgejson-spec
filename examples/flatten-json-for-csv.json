@@ -1,0 +1,88 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "flatten-json-for-csv-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["flatten-json", "csv", "spreadsheet"],
+    "toolUrl": "https://forgejson.com/tools/flatten-json-for-csv"
+  },
+  "inputs": [
+    {
+      "id": "orders",
+      "name": "Nested orders",
+      "value": [
+        {
+          "orderId": "1001",
+          "customer": {
+            "email": "ava@example.com",
+            "company": "Northwind"
+          },
+          "invoice": {
+            "total": 49.99,
+            "currency": "USD"
+          }
+        },
+        {
+          "orderId": "1002",
+          "customer": {
+            "email": "sam@example.com",
+            "company": "Contoso"
+          },
+          "invoice": {
+            "total": 12.5,
+            "currency": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Nested Orders"
+    },
+    {
+      "id": "flatten",
+      "type": "step",
+      "name": "Flatten for CSV Columns",
+      "utility": "structure.flatten-nest",
+      "args": {
+        "mode": "flatten",
+        "keyFormat": "delimiter",
+        "delimiter": ".",
+        "maxDepth": 0,
+        "targetPaths": []
+      },
+      "metadata": {
+        "expectedColumns": [
+          "orderId",
+          "customer.email",
+          "customer.company",
+          "invoice.total",
+          "invoice.currency"
+        ],
+        "tryOnline": "https://forgejson.com/tools/flatten-json-for-csv"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "CSV-Ready JSON"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "flatten"
+    },
+    {
+      "from": "flatten",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

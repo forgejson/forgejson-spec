@@ -1,0 +1,85 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "flatten-json-api-response-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["flatten-json", "api-response", "debugging"],
+    "toolUrl": "https://forgejson.com/tools/flatten-json-api-example"
+  },
+  "inputs": [
+    {
+      "id": "api-response",
+      "name": "Nested API response",
+      "value": {
+        "data": {
+          "id": "sub_1001",
+          "customer": {
+            "id": "cus_42",
+            "email": "ava@example.com"
+          },
+          "billing": {
+            "plan": "pro",
+            "amount": 4900,
+            "currency": "USD"
+          }
+        },
+        "meta": {
+          "request_id": "req_abc",
+          "environment": "production"
+        }
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "API Response"
+    },
+    {
+      "id": "flatten",
+      "type": "step",
+      "name": "Flatten Response Paths",
+      "utility": "structure.flatten-nest",
+      "args": {
+        "mode": "flatten",
+        "keyFormat": "delimiter",
+        "delimiter": ".",
+        "maxDepth": 0,
+        "targetPaths": []
+      },
+      "metadata": {
+        "expectedOutputPreview": {
+          "data.id": "sub_1001",
+          "data.customer.id": "cus_42",
+          "data.customer.email": "ava@example.com",
+          "data.billing.plan": "pro",
+          "data.billing.amount": 4900,
+          "data.billing.currency": "USD",
+          "meta.request_id": "req_abc",
+          "meta.environment": "production"
+        },
+        "tryOnline": "https://forgejson.com/tools/flatten-json-api-example"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Flat API Response"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "flatten"
+    },
+    {
+      "from": "flatten",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

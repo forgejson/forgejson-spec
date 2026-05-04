@@ -4,7 +4,8 @@
   "id": "json-diff-v1",
   "metadata": {
     "source": "example",
-    "tags": ["diff", "compare", "change-detection"]
+    "tags": ["diff", "compare", "change-detection"],
+    "toolUrl": "https://forgejson.com/tools/json-diff"
   },
   "inputs": [
     {
@@ -44,6 +45,9 @@
         "rightPath": "after",
         "mode": "report",
         "pathFormat": "json-pointer"
+      },
+      "metadata": {
+        "tryOnline": "https://forgejson.com/tools/json-diff"
       }
     },
     {
