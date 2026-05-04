@@ -1,0 +1,70 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "clean-json-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["cleanup", "api", "pii"]
+  },
+  "inputs": [
+    {
+      "id": "api-response",
+      "name": "Raw API response",
+      "value": {
+        "id": "order_1001",
+        "email": "ava@example.com",
+        "total": "49.99",
+        "internalTraceId": "trace_789",
+        "debug": true
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Raw API Response"
+    },
+    {
+      "id": "pick",
+      "type": "step",
+      "name": "Keep Public Fields",
+      "utility": "structure.pick-fields",
+      "args": {
+        "fields": ["id", "email", "total"]
+      }
+    },
+    {
+      "id": "redact",
+      "type": "step",
+      "name": "Redact Email",
+      "utility": "cleanup.redact",
+      "args": {
+        "paths": ["email"],
+        "replacement": "[REDACTED]"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Clean JSON"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "pick"
+    },
+    {
+      "from": "pick",
+      "to": "redact"
+    },
+    {
+      "from": "redact",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

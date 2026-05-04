@@ -1,0 +1,68 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "contract-validation-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["validation", "api", "contract"]
+  },
+  "inputs": [
+    {
+      "id": "user-response",
+      "name": "User API response",
+      "value": {
+        "id": "u_123",
+        "email": "ava@example.com",
+        "plan": "pro",
+        "active": true
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "API Response"
+    },
+    {
+      "id": "validate",
+      "type": "step",
+      "name": "Validate Contract",
+      "utility": "validation.contract",
+      "args": {
+        "mode": "block",
+        "required": ["id", "email", "plan", "active"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string",
+            "enum": ["free", "pro", "enterprise"]
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Validated Response"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "validate"
+    },
+    {
+      "from": "validate",
+      "to": "output"
+    }
+  ]
+}

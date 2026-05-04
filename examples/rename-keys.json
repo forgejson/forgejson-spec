@@ -1,0 +1,57 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "rename-keys-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["api", "rename", "camelcase"]
+  },
+  "inputs": [
+    {
+      "id": "profile",
+      "name": "Snake case profile",
+      "value": {
+        "user_id": "u_123",
+        "first_name": "Ava",
+        "last_name": "Chen",
+        "created_at": "2026-05-01T10:15:00Z"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Snake Case Profile"
+    },
+    {
+      "id": "rename",
+      "type": "step",
+      "name": "Rename Keys",
+      "utility": "structure.rename-keys",
+      "args": {
+        "mapping": {
+          "user_id": "userId",
+          "first_name": "firstName",
+          "last_name": "lastName",
+          "created_at": "createdAt"
+        }
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Camel Case Profile"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "rename"
+    },
+    {
+      "from": "rename",
+      "to": "output"
+    }
+  ]
+}

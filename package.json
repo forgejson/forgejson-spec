@@ -1,0 +1,53 @@
+{
+  "name": "@forgejson/pipeline-spec",
+  "version": "0.1.0",
+  "description": "Public ForgeJSON pipeline document format (schema, types, examples)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./schema": "./schema/pipeline.schema.json",
+    "./examples/*": "./examples/*"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "examples",
+    "README.md",
+    "SPECIFICATION.md",
+    "GOVERNANCE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --loader ts-node/esm tests/validate.ts",
+    "check": "npm run build && npm test"
+  },
+  "keywords": [
+    "json",
+    "pipeline",
+    "data-transformation",
+    "schema",
+    "llm",
+    "etl",
+    "openapi-like",
+    "forgejson"
+  ],
+  "homepage": "https://forgejson.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/forgejson/pipeline-spec"
+  },
+  "devDependencies": {
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "json-diff-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["diff", "compare", "change-detection"]
+  },
+  "inputs": [
+    {
+      "id": "before-after",
+      "name": "Before and after account state",
+      "value": {
+        "before": {
+          "id": "acct_123",
+          "plan": "free",
+          "limits": {
+            "requestsPerMonth": 1000
+          }
+        },
+        "after": {
+          "id": "acct_123",
+          "plan": "pro",
+          "limits": {
+            "requestsPerMonth": 10000
+          }
+        }
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Before and After"
+    },
+    {
+      "id": "compare",
+      "type": "step",
+      "name": "Compare JSON",
+      "utility": "compare.json-diff",
+      "args": {
+        "leftPath": "before",
+        "rightPath": "after",
+        "mode": "report",
+        "pathFormat": "json-pointer"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Diff Report"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "compare"
+    },
+    {
+      "from": "compare",
+      "to": "output"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "tabular-operations-v1",
+  "metadata": {
+    "source": "example",
+    "tags": ["orders", "tabular", "normalization"]
+  },
+  "inputs": [
+    {
+      "id": "orders",
+      "name": "Raw orders",
+      "value": [
+        {
+          "orderId": "1001",
+          "total": "49.99",
+          "status": "paid"
+        },
+        {
+          "orderId": "1002",
+          "total": "12.50",
+          "status": "refunded"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Raw Orders"
+    },
+    {
+      "id": "normalize",
+      "type": "step",
+      "name": "Normalize Rows",
+      "utility": "structure.tabular-ops",
+      "args": {
+        "mode": "document-row",
+        "operations": [
+          {
+            "field": "total",
+            "op": "toNumber"
+          },
+          {
+            "field": "status",
+            "op": "uppercase"
+          }
+        ]
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Normalized Orders"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "normalize"
+    },
+    {
+      "from": "normalize",
+      "to": "output"
+    }
+  ]
+}
