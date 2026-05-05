@@ -7,6 +7,7 @@ These examples are valid ForgeJSON Pipeline Spec documents. They are meant to be
 - [`json-to-csv.json`](./json-to-csv.json) - convert a JSON array into CSV-ready output. Try it online: [JSON to CSV](https://forgejson.com/tools/json-to-csv).
 - [`json-to-csv-nested.json`](./json-to-csv-nested.json) - flatten nested order records into readable CSV columns. Try it online: [Nested JSON to CSV](https://forgejson.com/tools/json-to-csv-nested).
 - [`api-json-to-csv.json`](./api-json-to-csv.json) - export useful records from an API response wrapper. Try it online: [API JSON to CSV](https://forgejson.com/tools/api-json-to-csv).
+- [`table-json-to-records.json`](./table-json-to-records.json) - convert columns-and-rows table JSON exports into normal record arrays. Try it online: [Table JSON to Records](https://forgejson.com/tools/table-json-to-records).
 
 ## Flatten JSON examples
 

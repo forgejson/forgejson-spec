@@ -1,0 +1,95 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "table-json-to-records-v1",
+  "metadata": {
+    "title": "Table JSON to Records",
+    "description": "Convert a columns-and-rows table JSON export into an array of normal JSON records.",
+    "toolUrl": "https://forgejson.com/tools/table-json-to-records",
+    "source": "forgejson-tool-page",
+    "tags": ["json", "table", "records", "conversion", "pipeline"],
+    "useCases": [
+      "Convert table JSON exports to records",
+      "Normalize rows and columns API responses",
+      "Prepare spreadsheet-style JSON for pipelines"
+    ]
+  },
+  "inputs": [
+    {
+      "id": "tableExport",
+      "name": "Columns and rows table JSON",
+      "value": {
+        "columns": [
+          {
+            "values": [
+              {
+                "data": ["Project Name", "Owner", "Creation Date", "Completed Tasks"]
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "values": [
+              {
+                "data": ["My Project 1", "Franklin", "7/1/2015", "387"]
+              }
+            ]
+          },
+          {
+            "values": [
+              {
+                "data": ["My Project 2", "Beth", "7/12/2015", "402"]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Table JSON Export"
+    },
+    {
+      "id": "convert",
+      "type": "step",
+      "name": "Convert Table JSON to Records",
+      "utility": "convert.table-json-to-records",
+      "args": {
+        "headersPath": "columns[0].values[0].data",
+        "rowsPath": "rows",
+        "rowValuesPath": "values[0].data",
+        "outputKey": "",
+        "keyCase": "camelCase",
+        "inferTypes": false,
+        "onLengthMismatch": "ignoreExtra",
+        "duplicateHeaderMode": "suffix"
+      },
+      "metadata": {
+        "tryOnline": "https://forgejson.com/tools/table-json-to-records",
+        "expectedRecordKeys": ["projectName", "owner", "creationDate", "completedTasks"]
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "JSON Records"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "convert"
+    },
+    {
+      "from": "convert",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}
