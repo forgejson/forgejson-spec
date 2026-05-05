@@ -1,0 +1,88 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "json-to-csv-nested-v1",
+  "metadata": {
+    "source": "example",
+    "title": "Nested JSON to CSV",
+    "description": "Flatten nested order fields into readable CSV columns for spreadsheet export.",
+    "tags": [
+      "json-to-csv",
+      "nested-json",
+      "orders"
+    ],
+    "useCases": [
+      "Nested order exports",
+      "Spreadsheet handoff",
+      "Analytics preprocessing"
+    ],
+    "toolUrl": "https://forgejson.com/tools/json-to-csv-nested"
+  },
+  "inputs": [
+    {
+      "id": "orders",
+      "name": "Nested orders",
+      "value": [
+        {
+          "orderId": "ORD-1001",
+          "customer": {
+            "name": "Alice",
+            "city": "Austin"
+          },
+          "total": 42.5
+        },
+        {
+          "orderId": "ORD-1002",
+          "customer": {
+            "name": "Ben",
+            "city": "Denver"
+          },
+          "total": 18
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Nested Orders"
+    },
+    {
+      "id": "convert",
+      "type": "step",
+      "name": "Flatten and Convert to CSV",
+      "utility": "convert.json-to-csv",
+      "args": {
+        "delimiter": ",",
+        "includeHeaders": true,
+        "flattenNested": true,
+        "arrayDelimiter": "|",
+        "columns": [],
+        "mappings": []
+      },
+      "metadata": {
+        "expectedHeader": "orderId,customer.name,customer.city,total",
+        "tryOnline": "https://forgejson.com/tools/json-to-csv-nested"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "CSV"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "convert"
+    },
+    {
+      "from": "convert",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "api-json-to-csv-v1",
+  "metadata": {
+    "source": "example",
+    "title": "API JSON to CSV",
+    "description": "Export useful records from a compact API response wrapper into CSV.",
+    "tags": [
+      "api-json",
+      "json-to-csv",
+      "api-export"
+    ],
+    "useCases": [
+      "REST response export",
+      "QA reports",
+      "BI handoff"
+    ],
+    "toolUrl": "https://forgejson.com/tools/api-json-to-csv"
+  },
+  "inputs": [
+    {
+      "id": "api-response",
+      "name": "API response",
+      "value": {
+        "data": [
+          {
+            "id": "evt_1001",
+            "customer": {
+              "name": "Alice"
+            },
+            "status": "paid"
+          },
+          {
+            "id": "evt_1002",
+            "customer": {
+              "name": "Ben"
+            },
+            "status": "refunded"
+          }
+        ],
+        "nextCursor": "cursor_abc"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "API Response"
+    },
+    {
+      "id": "pick-data",
+      "type": "step",
+      "name": "Select Response Records",
+      "utility": "structure.pick-fields",
+      "args": {
+        "fields": [
+          "data"
+        ]
+      }
+    },
+    {
+      "id": "convert",
+      "type": "step",
+      "name": "Convert Records to CSV",
+      "utility": "convert.json-to-csv",
+      "args": {
+        "delimiter": ",",
+        "includeHeaders": true,
+        "flattenNested": true,
+        "arrayDelimiter": "|",
+        "columns": [],
+        "mappings": []
+      },
+      "metadata": {
+        "expectedHeader": "id,customer.name,status",
+        "tryOnline": "https://forgejson.com/tools/api-json-to-csv"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "CSV"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "pick-data"
+    },
+    {
+      "from": "pick-data",
+      "to": "convert"
+    },
+    {
+      "from": "convert",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

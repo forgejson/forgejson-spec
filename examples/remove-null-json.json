@@ -1,0 +1,76 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "remove-null-json-v1",
+  "metadata": {
+    "source": "example",
+    "title": "Remove Null Values from JSON",
+    "description": "Clean null fields from a compact webhook payload before validation or export.",
+    "tags": [
+      "remove-null-json",
+      "webhook-cleanup",
+      "cleanup"
+    ],
+    "useCases": [
+      "Webhook cleanup",
+      "CSV preprocessing",
+      "Validation prep"
+    ],
+    "toolUrl": "https://forgejson.com/tools/remove-null-json"
+  },
+  "inputs": [
+    {
+      "id": "webhook",
+      "name": "Webhook payload",
+      "value": {
+        "event": "order.paid",
+        "orderId": "ORD-1001",
+        "customer": {
+          "name": "Alice",
+          "phone": null
+        },
+        "coupon": null
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "type": "input",
+      "name": "Webhook Payload"
+    },
+    {
+      "id": "clean",
+      "type": "step",
+      "name": "Remove Null Fields",
+      "utility": "cleanup.clean-json",
+      "args": {
+        "removeNulls": true,
+        "removeEmptyStrings": false,
+        "trimStrings": true,
+        "sortKeys": false
+      },
+      "metadata": {
+        "tryOnline": "https://forgejson.com/tools/remove-null-json"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Clean JSON"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "clean"
+    },
+    {
+      "from": "clean",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

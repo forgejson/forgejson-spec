@@ -1,0 +1,95 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "compare-json-files-v1",
+  "metadata": {
+    "source": "example",
+    "title": "Compare JSON Files",
+    "description": "Compare small before-and-after config files and report changed paths.",
+    "tags": [
+      "json-diff",
+      "config",
+      "file-comparison"
+    ],
+    "useCases": [
+      "Config review",
+      "Fixture comparison",
+      "Release QA"
+    ],
+    "toolUrl": "https://forgejson.com/tools/compare-json-files"
+  },
+  "inputs": [
+    {
+      "id": "before",
+      "name": "Before config",
+      "value": {
+        "plan": "free",
+        "limits": {
+          "projects": 3
+        },
+        "features": {
+          "exports": false
+        }
+      }
+    },
+    {
+      "id": "after",
+      "name": "After config",
+      "value": {
+        "plan": "pro",
+        "limits": {
+          "projects": 10
+        },
+        "features": {
+          "exports": true
+        }
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "before-input",
+      "type": "input",
+      "name": "Before JSON File"
+    },
+    {
+      "id": "after-input",
+      "type": "input",
+      "name": "After JSON File"
+    },
+    {
+      "id": "diff",
+      "type": "step",
+      "name": "Compare Files",
+      "utility": "compare.json-diff",
+      "args": {
+        "mode": "structured"
+      },
+      "metadata": {
+        "tryOnline": "https://forgejson.com/tools/compare-json-files"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Diff Report"
+    }
+  ],
+  "edges": [
+    {
+      "from": "before-input",
+      "to": "diff"
+    },
+    {
+      "from": "after-input",
+      "to": "diff"
+    },
+    {
+      "from": "diff",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "api-json-diff-v1",
+  "metadata": {
+    "source": "example",
+    "title": "API JSON Diff",
+    "description": "Detect compact API response contract drift before consumers break.",
+    "tags": [
+      "api-json-diff",
+      "contract-drift",
+      "api-response"
+    ],
+    "useCases": [
+      "Contract drift checks",
+      "Staging vs production review",
+      "Webhook debugging"
+    ],
+    "toolUrl": "https://forgejson.com/tools/api-json-diff"
+  },
+  "inputs": [
+    {
+      "id": "old-response",
+      "name": "Old API response",
+      "value": {
+        "id": "cus_1001",
+        "plan": "starter",
+        "status": "active"
+      }
+    },
+    {
+      "id": "new-response",
+      "name": "New API response",
+      "value": {
+        "id": "cus_1001",
+        "plan": "pro",
+        "status": true,
+        "apiAccess": true
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "old-input",
+      "type": "input",
+      "name": "Old Response"
+    },
+    {
+      "id": "new-input",
+      "type": "input",
+      "name": "New Response"
+    },
+    {
+      "id": "diff",
+      "type": "step",
+      "name": "Detect Contract Drift",
+      "utility": "compare.json-diff",
+      "args": {
+        "mode": "structured"
+      },
+      "metadata": {
+        "tryOnline": "https://forgejson.com/tools/api-json-diff"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "API Diff Report"
+    }
+  ],
+  "edges": [
+    {
+      "from": "old-input",
+      "to": "diff"
+    },
+    {
+      "from": "new-input",
+      "to": "diff"
+    },
+    {
+      "from": "diff",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}

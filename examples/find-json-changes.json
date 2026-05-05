@@ -1,0 +1,90 @@
+{
+  "kind": "forgejson.pipeline",
+  "version": "1.0",
+  "id": "find-json-changes-v1",
+  "metadata": {
+    "source": "example",
+    "title": "Find JSON Changes",
+    "description": "Find changed paths between two small release payloads.",
+    "tags": [
+      "json-changes",
+      "release-qa",
+      "diff"
+    ],
+    "useCases": [
+      "Release review",
+      "Generated JSON checks",
+      "Migration QA"
+    ],
+    "toolUrl": "https://forgejson.com/tools/find-json-changes"
+  },
+  "inputs": [
+    {
+      "id": "before",
+      "name": "Before release",
+      "value": {
+        "release": "1.4.0",
+        "featureFlags": {
+          "billing": false
+        }
+      }
+    },
+    {
+      "id": "after",
+      "name": "After release",
+      "value": {
+        "release": "1.5.0",
+        "featureFlags": {
+          "billing": true,
+          "exports": true
+        }
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "before-input",
+      "type": "input",
+      "name": "Before JSON"
+    },
+    {
+      "id": "after-input",
+      "type": "input",
+      "name": "After JSON"
+    },
+    {
+      "id": "changes",
+      "type": "step",
+      "name": "Find Changed Paths",
+      "utility": "compare.json-diff",
+      "args": {
+        "mode": "structured"
+      },
+      "metadata": {
+        "tryOnline": "https://forgejson.com/tools/find-json-changes"
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Change Report"
+    }
+  ],
+  "edges": [
+    {
+      "from": "before-input",
+      "to": "changes"
+    },
+    {
+      "from": "after-input",
+      "to": "changes"
+    },
+    {
+      "from": "changes",
+      "to": "output"
+    }
+  ],
+  "settings": {
+    "onError": "stop"
+  }
+}
